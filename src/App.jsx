@@ -15,11 +15,11 @@ function App() {
 
       <main>
         <Hero />
+        <About />
+        <Stack />
         <Journey />
         <Stats />
         <Work />
-        <Stack />
-        <About />
         <Contact />
       </main>
     </>

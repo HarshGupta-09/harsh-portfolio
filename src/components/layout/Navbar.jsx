@@ -15,7 +15,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="absolute left-0 top-0 z-50 w-full px-5 pt-7">
+    <header className=" left-0 top-0 z-50 w-full px-5 pt-7 fixed">
       <nav className="mx-auto flex max-w-7xl justify-end">
         <motion.div
           initial={{ opacity: 0, y: -16 }}
