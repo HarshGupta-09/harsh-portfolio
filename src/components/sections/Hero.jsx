@@ -1,39 +1,76 @@
-import { motion } from "motion/react";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Download,
-  Sparkles,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowDown, ArrowRight, Download, Sparkles } from "lucide-react";
+
+const ROTATING_TITLES = [
+  "Software Engineer",
+  "Full Stack Developer",
+  "Java Developer",
+  "AI Builder",
+  "Problem Solver",
+  "Product Builder",
+];
 
 function Hero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setIndex((current) => (current + 1) % ROTATING_TITLES.length);
+    }, 2200);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] px-5 pb-20 pt-32 text-white"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] px-6 pb-16 pt-28 text-white md:pt-32"
     >
       {/* Background glow */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(127,29,29,0.18),transparent_42%)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(127,29,29,0.18),transparent_42%)]"
+      />
 
       {/* Subtle grid */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
+      />
 
       {/* Decorative circles */}
-      <div className="pointer-events-none absolute left-[8%] top-[27%] h-28 w-28 rounded-full border border-white/[0.06]" />
-      <div className="pointer-events-none absolute right-[10%] top-[19%] h-3 w-3 rounded-full bg-red-500/30" />
-      <div className="pointer-events-none absolute bottom-[23%] right-[10%] h-36 w-36 rounded-full border border-red-500/[0.12]" />
-      <div className="pointer-events-none absolute bottom-[20%] left-[15%] h-2 w-2 rounded-full bg-white/20" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[8%] top-[27%] h-28 w-28 rounded-full border border-white/[0.06]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[10%] top-[19%] h-3 w-3 rounded-full bg-red-500/30"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[23%] right-[10%] h-36 w-36 rounded-full border border-red-500/[0.12]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[20%] left-[15%] h-2 w-2 rounded-full bg-white/20"
+      />
 
+      {/* Hero content */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center"
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center text-center"
       >
         {/* Availability */}
         <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]" />
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+
           <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70 sm:text-xs">
             Available for opportunities
           </span>
@@ -46,7 +83,12 @@ function Hero() {
         </p>
 
         {/* Main heading */}
-        <h1 className="flex flex-wrap items-center justify-center gap-x-3 font-heading text-5xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-7xl lg:text-[7.2rem]">
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-center gap-x-3 font-heading text-5xl font-bold leading-[0.92] tracking-[-0.04em] sm:text-7xl lg:text-[8rem]"
+        >
           <span>Hi, I'm</span>
 
           <span className="relative inline-block">
@@ -57,31 +99,58 @@ function Hero() {
           <span className="text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.22)]">
             Gupta
           </span>
-        </h1>
+        </motion.h1>
 
-        {/* Current role */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        {/* Rotating role */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+        >
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
             Currently
           </span>
 
-          <div className="flex min-w-[230px] items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-8 py-2.5">
-            <Sparkles size={15} className="text-red-400" />
-            <span className="font-body text-base text-white/90">
-              Product Builder
-            </span>
+          <div className="relative flex h-10 min-w-[260px] items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-7 md:h-11 md:min-w-[320px]">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={ROTATING_TITLES[index]}
+                initial={{ y: 24, opacity: 0, filter: "blur(6px)" }}
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                exit={{ y: -24, opacity: 0, filter: "blur(6px)" }}
+                transition={{
+                  duration: 0.45,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="whitespace-nowrap font-body text-base text-white/90 md:text-lg"
+              >
+                <Sparkles className="mr-2 inline h-4 w-4 text-red-400" />
+                {ROTATING_TITLES[index]}
+              </motion.span>
+            </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
 
         {/* Description */}
-        <p className="mt-9 max-w-2xl font-body text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="mt-9 max-w-2xl font-body text-sm leading-7 text-white/55 sm:text-base sm:leading-8"
+        >
           I design and engineer products at the intersection of clean systems,
           delightful interfaces and intelligent automation — turning ideas into
           software that ships.
-        </p>
+        </motion.p>
 
         {/* CTA buttons */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+        >
           <a
             href="/resume.pdf"
             download
@@ -105,7 +174,7 @@ function Hero() {
             Contact Me
             <ArrowRight size={16} />
           </a>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Scroll indicator */}
@@ -120,6 +189,7 @@ function Hero() {
         <span className="font-mono text-[9px] uppercase tracking-[0.3em]">
           Scroll
         </span>
+
         <motion.span
           animate={{ y: [0, 5, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
