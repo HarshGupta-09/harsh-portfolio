@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Mail, FileDown, ArrowUpRight } from "lucide-react";
+import { SiLeetcode } from "react-icons/si";
 
 function GithubIcon({ className = "h-5 w-5" }) {
   return (
@@ -38,29 +39,39 @@ function LinkedinIcon({ className = "h-5 w-5" }) {
   );
 }
 
+function LeetcodeIcon({ className = "h-5 w-5" }) {
+  return <SiLeetcode className={className} aria-hidden />;
+}
+
 const CONTACTS = [
   {
     label: "Email",
-    value: "harsh@example.com",
-    href: "mailto:harsh@example.com",
+    value: "harshgupta82003@gmail.com",
+    href: "mailto:harshgupta82003@gmail.com",
     icon: Mail,
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/harshgupta",
-    href: "https://linkedin.com/in/harshgupta",
+    value: "in/harsh-gupta-5a9916266",
+    href: "https://www.linkedin.com/in/harsh-gupta-5a9916266/",
     icon: LinkedinIcon,
   },
   {
     label: "GitHub",
-    value: "github.com/harshgupta",
-    href: "https://github.com/harshgupta",
+    value: "HarshGupta-09",
+    href: "https://github.com/HarshGupta-09",
     icon: GithubIcon,
+  },
+  {
+    label: "LeetCode",
+    value: "Harsh_Gupta09",
+    href: "https://leetcode.com/u/Harsh_Gupta09/",
+    icon: LeetcodeIcon,
   },
   {
     label: "Resume",
     value: "Download PDF",
-    href: "/resume.pdf", // public/resume.pdf mein apna resume rakho
+    href: "/Harsh_Gupta_Resume_file.pdf", // file public/ folder mein, isi exact naam se
     icon: FileDown,
     download: true,
   },
@@ -152,7 +163,7 @@ function Contact() {
           className="mt-12"
         >
           <motion.a
-            href="mailto:harsh@example.com"
+            href="mailto:harshgupta82003@gmail.com"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             className="group inline-flex items-center gap-3 rounded-full bg-[#EF4444] py-3 pl-8 pr-3 text-lg font-medium text-white shadow-[0_0_40px_rgba(239,68,68,0.25)] transition-all duration-500 hover:bg-[#DC2626] hover:shadow-[0_0_70px_rgba(239,68,68,0.5)]"
@@ -181,9 +192,9 @@ function Contact() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
+                transition={{ duration: 0.7, delay: (i % 2) * 0.08, ease: EASE }}
                 whileHover={{ y: -4 }}
-                className="glass group relative flex items-center gap-4 overflow-hidden rounded-2xl p-6 transition-colors duration-500 hover:border-[#EF4444]/40"
+                className="glass group relative flex items-center gap-4 overflow-hidden rounded-2xl p-6 transition-colors duration-500 hover:border-[#EF4444]/40 sm:[&:last-child:nth-child(odd)]:col-span-2"
               >
                 {/* Hover glow */}
                 <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-[#EF4444]/0 blur-3xl transition-all duration-700 group-hover:bg-[#EF4444]/15" />

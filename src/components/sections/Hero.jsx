@@ -25,7 +25,7 @@ function Hero() {
   return (
     <section
       id="home"
-      // NOTE: bg-[#050505] hata diya, warna CursorGlow chhup jaata tha
+     
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-16 pt-28 text-white md:pt-32"
     >
       {/* Background glow (static, halka) */}
@@ -188,7 +188,7 @@ function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
           <a
-            href="/resume.pdf"
+            href="../../../public/Harsh_Gupta_Resume_file.pdf"
             download
             className="inline-flex items-center gap-2 rounded-full bg-red-500 px-6 py-3.5 font-body text-[15px] font-medium text-white transition-colors hover:bg-red-400"
           >

@@ -19,43 +19,43 @@ import {
 
 const TIMELINE = [
   {
-    year: "2019",
+    year: "2023",
     icon: Code2,
     title: "Started Programming",
     body: "First Hello World — and the spark that never went out.",
   },
   {
-    year: "2020",
+    year: "2023",
     icon: Coffee,
     title: "Discovered Java",
     body: "Fell hard for OOP, JVM internals and clean abstractions.",
   },
   {
-    year: "2021",
+    year: "2024",
     icon: Network,
     title: "Deep Dive into DSA",
-    body: "250+ problems. Patterns over memorisation.",
+    body: "400+ problems. Patterns over memorisation.",
   },
   {
-    year: "2022",
+    year: "2024",
     icon: Globe,
     title: "Web Development",
     body: "HTML, CSS, JS — then React. The web became a canvas.",
   },
   {
-    year: "2023",
+    year: "2025",
     icon: Layers,
     title: "Full Stack Engineering",
     body: "MERN, Java + Spring, REST, system design fundamentals.",
   },
   {
-    year: "2024",
+    year: "2025",
     icon: Rocket,
     title: "Building Products",
     body: "Shipped DevBoard, NewsSphere, PrepMate and more.",
   },
   {
-    year: "2025",
+    year: "2026",
     icon: BrainCircuit,
     title: "AI Engineering",
     body: "LLM agents, RAG, vector DBs — making software think.",
@@ -70,7 +70,7 @@ const TIMELINE = [
 
 const STATS = [
   {
-    value: 250,
+    value: 400,
     label: "DSA Problems",
     sub: "Solved across LeetCode, GFG & CSES",
   },
@@ -80,12 +80,12 @@ const STATS = [
     sub: "Shipped end-to-end as solo developer",
   },
   {
-    value: 10,
+    value: 15,
     label: "Technologies",
     sub: "From Java to LLMs, daily-driver level",
   },
   {
-    value: 1000,
+    value: 5000,
     label: "Hours Coding",
     sub: "Pure focus time — and counting",
   },
