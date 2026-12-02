@@ -3,11 +3,12 @@ import Hero from "./components/sections/Hero";
 import Journey from "./components/sections/Journey";
 import Stats from "./components/sections/Stats";
 import Work from "./components/sections/Work";
-import Stack from "./components/sections/Stack";
+
 import About from "./components/sections/About";
 import Contact from "./components/sections/Contact";
 import Footer from "./components/layout/Footer";
 import CursorGlow from "./components/ui/CursorGlow";
+import Skills from "./components/sections/Skills";
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
       <main>
         <Hero />
         <About />
-        <Stack />
+        <Skills />
         <Work />
         <Journey />
         <Stats />

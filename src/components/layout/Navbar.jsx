@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Stack", href: "#skills" }, // Stack section ka id "skills" hai
+  { name: "Skills", href: "#skills" }, // Stack section ka id "skills" hai
   { name: "Work", href: "#work" },
   { name: "Journey", href: "#journey" },
   { name: "Contact", href: "#contact" },
