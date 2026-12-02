@@ -25,12 +25,17 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050505] px-6 pb-16 pt-28 text-white md:pt-32"
+      // NOTE: bg-[#050505] hata diya, warna CursorGlow chhup jaata tha
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-16 pt-28 text-white md:pt-32"
     >
-      {/* Background glow */}
+      {/* Background glow (static, halka) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(127,29,29,0.18),transparent_42%)]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 50% at 40% 35%, rgba(239,68,68,0.07), transparent 70%)",
+        }}
       />
 
       {/* Subtle grid */}
@@ -39,22 +44,22 @@ function Hero() {
         className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
       />
 
-      {/* Decorative circles */}
+      {/* Decorative circles and dots */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[8%] top-[27%] h-28 w-28 rounded-full border border-white/[0.06]"
+        className="pointer-events-none absolute left-[8%] top-[24%] hidden h-32 w-32 rounded-full border border-white/[0.07] md:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-[19%] h-3 w-3 rounded-full bg-red-500/30"
+        className="pointer-events-none absolute right-[15%] top-[19%] h-3 w-3 rounded-full bg-red-500/30"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[23%] right-[10%] h-36 w-36 rounded-full border border-red-500/[0.12]"
+        className="pointer-events-none absolute bottom-[25%] right-[10%] hidden h-40 w-40 rounded-full border border-red-500/[0.12] md:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[20%] left-[15%] h-2 w-2 rounded-full bg-white/20"
+        className="pointer-events-none absolute bottom-[21%] left-[15%] h-2 w-2 rounded-full bg-white/20"
       />
 
       {/* Hero content */}
@@ -65,7 +70,7 @@ function Hero() {
         className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center text-center"
       >
         {/* Availability */}
-        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -77,8 +82,8 @@ function Hero() {
         </div>
 
         {/* Eyebrow */}
-        <p className="mb-5 font-body text-sm uppercase tracking-[0.3em] text-white/55 sm:text-lg">
-          <span className="mr-3">—</span>
+        <p className="mb-5 font-body text-sm uppercase tracking-[0.3em] text-white/55 sm:text-[22px]">
+          <span className="mr-4">——</span>
           Portfolio · 2026
         </p>
 
@@ -92,8 +97,39 @@ function Hero() {
           <span>Hi, I'm</span>
 
           <span className="relative inline-block">
-            <span className="relative z-10">Harsh</span>
-            <span className="absolute -bottom-2 left-0 h-[3px] w-full rounded-full bg-red-500 sm:-bottom-3" />
+            {/* Gradient text: top white -> bottom soft grey */}
+            <span
+              className="relative z-10"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to bottom, #ffffff 35%, rgba(255,255,255,0.55))",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              Harsh
+            </span>
+
+            {/* Hand-drawn underline, draws itself on load */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 200 12"
+              preserveAspectRatio="none"
+              className="absolute -bottom-3 left-0 h-3 w-full overflow-visible sm:-bottom-5"
+            >
+              <motion.path
+                d="M2 7 C 50 3, 110 10, 198 4"
+                fill="none"
+                stroke="#EF4444"
+                strokeWidth="3"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, delay: 0.7, ease: "easeOut" }}
+              />
+            </svg>
           </span>
 
           <span className="text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.22)]">
@@ -106,7 +142,7 @@ function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:mt-12"
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
             Currently
@@ -137,7 +173,7 @@ function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-9 max-w-2xl font-body text-sm leading-7 text-white/55 sm:text-base sm:leading-8"
+          className="mt-9 max-w-[640px] font-body text-sm leading-7 text-white/55 sm:text-[17px]"
         >
           I design and engineer products at the intersection of clean systems,
           delightful interfaces and intelligent automation — turning ideas into
@@ -154,7 +190,7 @@ function Hero() {
           <a
             href="/resume.pdf"
             download
-            className="inline-flex items-center gap-2 rounded-full bg-red-500 px-6 py-3.5 font-body text-sm font-medium text-white transition-colors hover:bg-red-400"
+            className="inline-flex items-center gap-2 rounded-full bg-red-500 px-6 py-3.5 font-body text-[15px] font-medium text-white transition-colors hover:bg-red-400"
           >
             <Download size={16} />
             Download Resume
@@ -162,14 +198,14 @@ function Hero() {
 
           <a
             href="#work"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 py-3.5 font-body text-sm text-white transition-colors hover:bg-white/[0.08]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 py-3.5 font-body text-[15px] text-white transition-colors hover:bg-white/[0.08]"
           >
             View Projects
           </a>
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-3.5 font-body text-sm text-white/70 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 px-5 py-3.5 font-body text-[15px] text-white/70 transition-colors hover:text-white"
           >
             Contact Me
             <ArrowRight size={16} />
@@ -179,7 +215,7 @@ function Hero() {
 
       {/* Scroll indicator */}
       <motion.a
-        href="#journey"
+        href="#about"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.6 }}
